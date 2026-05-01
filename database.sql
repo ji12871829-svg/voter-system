@@ -1,0 +1,73 @@
+CREATE DATABASE IF NOT EXISTS voter_system CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE voter_system;
+
+CREATE TABLE IF NOT EXISTS admins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('admin','super') DEFAULT 'admin',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS voters (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  voter_id VARCHAR(20) UNIQUE NOT NULL,
+  full_name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  nid VARCHAR(20) UNIQUE NOT NULL,
+  dob DATE NOT NULL,
+  gender ENUM('Male','Female','Other') NOT NULL,
+  address TEXT NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  photo VARCHAR(255) DEFAULT NULL,
+  verified TINYINT(1) DEFAULT 0,
+  otp VARCHAR(255) DEFAULT NULL,
+  otp_expires DATETIME DEFAULT NULL,
+  registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS elections (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  description TEXT,
+  start_date DATETIME NOT NULL,
+  end_date DATETIME NOT NULL,
+  status ENUM('upcoming','active','closed') DEFAULT 'upcoming',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS candidates (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  election_id INT NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  party VARCHAR(100),
+  symbol VARCHAR(255),
+  bio TEXT,
+  FOREIGN KEY (election_id) REFERENCES elections(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS votes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  election_id INT NOT NULL,
+  voter_id INT NOT NULL,
+  candidate_id INT NOT NULL,
+  voted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_vote (election_id, voter_id),
+  FOREIGN KEY (election_id) REFERENCES elections(id) ON DELETE CASCADE,
+  FOREIGN KEY (voter_id) REFERENCES voters(id) ON DELETE CASCADE,
+  FOREIGN KEY (candidate_id) REFERENCES candidates(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50),
+  action VARCHAR(255),
+  ip VARCHAR(45),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE voters MODIFY otp VARCHAR(255) DEFAULT NULL;
+
+INSERT INTO admins (username, password, role)
+VALUES ('admin', '$2y$10$Nc4lXxp0Hv6fUGJBlkIWUu0b1bj76eAnf3ps9sxNp8aiDkGSqtmgq', 'super')
+ON DUPLICATE KEY UPDATE username = username;

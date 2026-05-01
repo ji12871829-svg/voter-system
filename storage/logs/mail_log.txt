@@ -1,0 +1,9 @@
+[2026-04-30 18:27:26] TO: dagowerner1@gmail.com | Voter OTP Verification
+<h3>Welcome Juma Ibrahim</h3><p>Your Voter ID: <b>V20267FEE1B</b></p><p>OTP: <b>502552</b></p><p><small>Expires in 15 minutes.</small></p>
+
+[2026-04-30 18:38:26] TO: dagowerner1@gmail.com | Voter OTP Verification
+<h3>Welcome Juma Ibrahim</h3><p>Your Voter ID: <b>V20268F60D7</b></p><p>OTP: <b>409637</b></p><p><small>Expires in 15 minutes.</small></p>
+
+[2026-04-30 19:45:37] TO: dagowerner1@gmail.com | Voter OTP Verification
+<h3>Welcome Juma Ibrahim</h3><p>Your Voter ID: <b>V202664CF7B</b></p><p>OTP: <b>435207</b></p><p><small>Expires in 15 minutes.</small></p>
+
